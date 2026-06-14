@@ -17,7 +17,7 @@ public class CheckoutForm extends PaymentResource implements ResponseSignatureGe
         String calculated = generateSignature(secretKey,
                 Arrays.asList(getPaymentStatus(), getPaymentId(),
                         getCurrency(), getBasketId(), getConversationId(),
-                        getPaidPrice(), getPrice(), getToken()));
+                        getPaidPrice(), getPrice(), getToken(), getRiskTags()));
         return HashValidator.hashValid(getSignature(), calculated);
     }
 

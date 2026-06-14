@@ -6,6 +6,7 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 public class PaymentDetail {
 
@@ -42,6 +43,7 @@ public class PaymentDetail {
     private String orderId;
     private List<RefundDetail> cancels;
     private List<PaymentTxDetail> itemTransactions;
+    private Map<String, String> riskTags;
 
     public Long getPaymentId() {
         return paymentId;
@@ -305,6 +307,14 @@ public class PaymentDetail {
 
     public void setItemTransactions(List<PaymentTxDetail> itemTransactions) {
         this.itemTransactions = itemTransactions;
+    }
+
+    public Map<String, String> getRiskTags() {
+        return riskTags;
+    }
+
+    public void setRiskTags(Map<String, String> riskTags) {
+        this.riskTags = riskTags;
     }
 
     @Override

@@ -10,6 +10,7 @@ import com.iyzipay.ResponseSignatureGenerator;
 import com.iyzipay.request.CreatePaymentRequest;
 
 import java.util.Arrays;
+import java.util.Map;
 
 public class ThreedsInitialize extends IyzipayResource implements ResponseSignatureGenerator {
 
@@ -18,10 +19,11 @@ public class ThreedsInitialize extends IyzipayResource implements ResponseSignat
     private String paymentId;
     private String signature;
     private String threeDsRedirectionUrl;
+    private Map<String, String> riskTags;
 
     public boolean verifySignature(String secretKey) {
         String calculated = generateSignature(secretKey,
-                Arrays.asList(getPaymentId(), getConversationId()));
+                Arrays.asList(getPaymentId(), getConversationId(), getRiskTags()));
         return HashValidator.hashValid(getSignature(), calculated);
     }
 
@@ -68,6 +70,14 @@ public class ThreedsInitialize extends IyzipayResource implements ResponseSignat
 
     public void setThreeDsRedirectionUrl(String threeDsRedirectionUrl) {
         this.threeDsRedirectionUrl = threeDsRedirectionUrl;
+    }
+
+    public Map<String, String> getRiskTags() {
+        return riskTags;
+    }
+
+    public void setRiskTags(Map<String, String> riskTags) {
+        this.riskTags = riskTags;
     }
 
 }

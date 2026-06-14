@@ -4,6 +4,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.math.BigDecimal;
+import java.util.Map;
 
 public class TransactionDetail {
 
@@ -35,6 +36,7 @@ public class TransactionDetail {
     private String authCode;
     private String hostReference;
     private String basketId;
+    private Map<String, String> riskTags;
 
     public String getTransactionType() {
         return transactionType;
@@ -258,6 +260,14 @@ public class TransactionDetail {
 
     public void setBasketId(String basketId) {
         this.basketId = basketId;
+    }
+
+    public Map<String, String> getRiskTags() {
+        return riskTags;
+    }
+
+    public void setRiskTags(Map<String, String> riskTags) {
+        this.riskTags = riskTags;
     }
 
     @Override

@@ -11,6 +11,7 @@ import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
@@ -43,6 +44,8 @@ public interface ResponseSignatureGenerator {
             return EMPTY_PARAM;
         } else if (parameter instanceof BigDecimal) {
             return ((BigDecimal) parameter).stripTrailingZeros().toPlainString();
+        } else if (parameter instanceof Map) {
+            return RiskTagValidator.toSignatureString((Map<String, String>) parameter);
         } else {
             return parameter.toString();
         }

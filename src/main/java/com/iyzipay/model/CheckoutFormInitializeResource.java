@@ -2,6 +2,8 @@ package com.iyzipay.model;
 
 import com.iyzipay.IyzipayResource;
 
+import java.util.Map;
+
 public class CheckoutFormInitializeResource extends IyzipayResource {
 
     private String token;
@@ -10,6 +12,7 @@ public class CheckoutFormInitializeResource extends IyzipayResource {
     private String paymentPageUrl;
     private String payWithIyzicoPageUrl;
     private String signature;
+    private Map<String, String> riskTags;
 
     public String getToken() {
         return token;
@@ -57,5 +60,13 @@ public class CheckoutFormInitializeResource extends IyzipayResource {
 
     public void setSignature(String signature) {
         this.signature = signature;
+    }
+
+    public Map<String, String> getRiskTags() {
+        return riskTags;
+    }
+
+    public void setRiskTags(Map<String, String> riskTags) {
+        this.riskTags = riskTags;
     }
 }

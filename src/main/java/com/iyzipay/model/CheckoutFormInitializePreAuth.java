@@ -12,7 +12,7 @@ public class CheckoutFormInitializePreAuth extends CheckoutFormInitializeResourc
 
     public boolean verifySignature(String secretKey){
         String calculated = generateSignature(secretKey,
-                Arrays.asList(getConversationId(), getToken()));
+                Arrays.asList(getConversationId(), getToken(), getRiskTags()));
         return HashValidator.hashValid(getSignature(), calculated);
     }
 

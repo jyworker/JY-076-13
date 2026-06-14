@@ -7,6 +7,7 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 public class PaymentResource extends IyzipayResource {
 
@@ -42,6 +43,7 @@ public class PaymentResource extends IyzipayResource {
     private String referenceCode;
     private Integer mdStatus;
     private String signature;
+    private Map<String, String> riskTags;
 
     public BigDecimal getPrice() {
         return price;
@@ -289,6 +291,14 @@ public class PaymentResource extends IyzipayResource {
 
     public void setSignature(String signature) {
         this.signature = signature;
+    }
+
+    public Map<String, String> getRiskTags() {
+        return riskTags;
+    }
+
+    public void setRiskTags(Map<String, String> riskTags) {
+        this.riskTags = riskTags;
     }
 
     @Override
